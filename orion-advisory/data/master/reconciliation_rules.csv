@@ -1,0 +1,22 @@
+rule_code,rule_name,rule_category,transaction_side,notes_pattern,match_type,match_field,target_transaction_type,priority,manual_review_required,description
+BUY_ADJUSTMENTS,Buy note 'Adjustments',MAPPING,Buy,Adjustments,NORMALIZED,notes,Buy - Merge In Exchange,50,false,Original business mapping
+BUY_STOCK_DIVIDEND,Buy note 'Stock dividend',MAPPING,Buy,Stock dividend,NORMALIZED,notes,Buy - Stock Split,50,false,Original business mapping
+BUY_REINVESTED_DIVIDEND,Buy note 'Reinvested to dividend',MAPPING,Buy,Reinvested to dividend,NORMALIZED,notes,Buy - Dividend Reinvested,50,false,Original business mapping
+BUY_EXPIRED,Buy note 'Expired',MAPPING,Buy,Expired,NORMALIZED,notes,Buy - Expired,50,false,Original business mapping
+BUY_MERGER,Buy note 'Merger',MAPPING,Buy,Merger,NORMALIZED,notes,Buy - Merge In Exchange,50,false,Original business mapping
+SELL_MERGER,Sell note 'merger',MAPPING,Sell,merger,NORMALIZED,notes,Sell - merge out exchange,50,false,Original business mapping
+SELL_ADJUSTMENT,Sell note 'Adjustment',MAPPING,Sell,Adjustment,NORMALIZED,notes,Sell - merge out exchange,50,false,Original business mapping
+SELL_EXPIRED,Sell note 'Expired',MAPPING,Sell,Expired,NORMALIZED,notes,Sell - Expired,50,false,Original business mapping
+SELL_TRANSFER_SECURITIES,Sell note 'Transfer securities',MAPPING,Sell,Transfer securities,NORMALIZED,notes,Sell - merge out exchange,50,false,Original business mapping
+PROTECT_LIVE_DOWNLOADING,Merging to live downloading: leave untouched,PROTECTED,,merging to live downloading,PHRASE,notes,,10,false,Original exclusion rule
+REVERSED_TRANSACTION,Reversed: skip,REVERSED,,reversed,PHRASE,"notes,transaction_type,transaction_status",,20,false,Original exclusion rule
+IGNORE_PAYDOWN,Paydown: leave in scrub,EXCLUSION,,paydown,PHRASE,"notes,transaction_type",,30,false,Original exclusion rule
+LEAVE_LIQUIDATION,Liquidation: leave in scrub,EXCLUSION,,liquidation,PHRASE,"notes,transaction_type",,31,false,Original exclusion rule
+ZERO_PRICE_TABLE_PRICE,Price Table Price is zero: leave in scrub,ZERO_VALUE,,,FIELD_ZERO,price_table_price,,40,false,Original exclusion rule
+ZERO_CALCULATED_AMOUNT,Calculated Amount Price Table is zero: leave in scrub,ZERO_VALUE,,,FIELD_ZERO,calculated_amount_price_table,,41,false,Original exclusion rule
+MANUAL_FEES,Fees: mapping not confirmed,MANUAL_REVIEW,,\bfees?\b,REGEX,"notes,transaction_type",,60,true,Unconfirmed: awaiting business decision
+MANUAL_FC_CIL,FC_CIL / cash in lieu: mapping not confirmed,MANUAL_REVIEW,,fc_cil|cash[ -]in[ -]lieu|fractional,REGEX,"notes,transaction_type",,60,true,Unconfirmed: awaiting business decision
+MANUAL_UNKNOWN_DISTRIBUTION,Distribution: mapping not confirmed,MANUAL_REVIEW,,distribution,PHRASE,notes,,60,true,Unconfirmed
+MANUAL_UNKNOWN_CONTRIBUTION,Contribution: mapping not confirmed,MANUAL_REVIEW,,contribution,PHRASE,notes,,60,true,Unconfirmed
+MANUAL_AMBIGUOUS_ADJUSTMENT,Adjustment with extra text: ambiguous,MANUAL_REVIEW,,adjustments?\W+\w|\w\W+adjustments?,REGEX,notes,,61,true,Unconfirmed
+UNKNOWN_MAPPING,No approved mapping: manual review,MANUAL_REVIEW,,,NORMALIZED,notes,,999,true,Applied by the engine when nothing else matches

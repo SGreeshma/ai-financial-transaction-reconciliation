@@ -1,0 +1,5 @@
+account_number,household_id,person_id,account_name,account_type,custodian,account_status,open_date,currency
+DEMO-ACC-0001,H300101,P300101,Sample Taxable 01,Taxable,DEMO Custodian North,OPEN,2020-01-15,USD
+DEMO-ACC-0002,H300101,P300101,Sample IRA 01,IRA,DEMO Custodian North,OPEN,2021-03-01,USD
+DEMO-ACC-0003,H300102,P300102,Sample Taxable 02,Taxable,DEMO Custodian South,OPEN,2019-07-20,USD
+DEMO-ACC-0004,H300102,P300102,Sample Trust 02,Trust,DEMO Custodian South,OPEN,2022-11-05,INR

@@ -1,0 +1,23 @@
+{
+    "Version":  "2012-10-17",
+    "Statement":  [
+                      {
+                          "Sid":  "UseBedrockApiKey",
+                          "Effect":  "Allow",
+                          "Action":  "bedrock:CallWithBearerToken",
+                          "Resource":  "*"
+                      },
+                      {
+                          "Sid":  "ApplyOrionGuardrail",
+                          "Effect":  "Allow",
+                          "Action":  "bedrock:ApplyGuardrail",
+                          "Resource":  "arn:aws:bedrock:us-east-1:317492541707:guardrail/cgtr4sv9gq2f"
+                      },
+                      {
+                          "Sid":  "InvokeNovaPro",
+                          "Effect":  "Allow",
+                          "Action":  "bedrock:InvokeModel",
+                          "Resource":  "arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-pro-v1:0"
+                      }
+                  ]
+}

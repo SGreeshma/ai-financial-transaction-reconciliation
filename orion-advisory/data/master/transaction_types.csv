@@ -1,0 +1,24 @@
+transaction_type,side
+Buy,Buy
+Sell,Sell
+Sell Exchange,Sell
+Buy - Merge In Exchange,Buy
+Buy - Stock Split,Buy
+Buy - Dividend Reinvested,Buy
+Buy - Expired,Buy
+Sell - merge out exchange,Sell
+Sell - Expired,Sell
+Buy Merge In Exchange,Buy
+Sell Merge Out Exchange,Sell
+Buy Stock Split,Buy
+Dividend Reinvested,Buy
+Expired,
+Paydown,Sell
+Liquidation,Sell
+Transfer Securities,
+Fees,
+Cash in Lieu,Sell
+Stock Split,Buy
+Merger,
+Merger Cash,Sell
+Spin-off,Buy

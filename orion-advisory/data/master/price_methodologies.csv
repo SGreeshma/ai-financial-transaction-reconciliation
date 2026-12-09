@@ -1,0 +1,5 @@
+code,description,status
+ARITHMETIC_AVERAGE,Sum of eligible prices / count,DEMO default - pending approval
+WEIGHTED_AVERAGE,Sum(units x price) / sum(units),Available
+MEDIAN,Median eligible price,Available
+APPROVED_REFERENCE_SOURCE,Approved price_references entry,Available
