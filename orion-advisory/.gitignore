@@ -1,0 +1,15 @@
+# The repository root ignores every data/ folder; this project's data/ files are deliverables.
+!data/
+!data/**
+data/runtime/
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# pytest --basetemp folder
+.pytest_tmp/

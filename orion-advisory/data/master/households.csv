@@ -1,0 +1,3 @@
+household_id,household_name,status,region
+H300101,Household Sample 01,ACTIVE,DEMO North
+H300102,Household Sample 02,ACTIVE,DEMO South
