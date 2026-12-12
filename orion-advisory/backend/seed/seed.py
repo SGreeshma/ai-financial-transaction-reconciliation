@@ -200,7 +200,7 @@ def load(session, root: Path) -> None:
         roles[name] = role
     session.flush()
     if settings.is_development():
-        password = settings.env("ORION_DEV_PASSWORD", "OrionDemo!2026")
+        password = settings.env("RECONCILIATION_DEV_PASSWORD", "ReconcileDemo!2026")
         for username, role in (("analyst", "ANALYST"),):
             user = m.User(username=username, display_name="Demo Analyst",
                           password_hash=auth.hash_password(password))

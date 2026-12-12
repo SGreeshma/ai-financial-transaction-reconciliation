@@ -20,7 +20,7 @@ from ..uploads import service as uploads
 from .deps import Db, User, require
 
 router = APIRouter()
-DEFAULT_DEMO_PASSWORD = "OrionDemo!2026"
+DEFAULT_DEMO_PASSWORD = "ReconcileDemo!2026"
 
 
 @router.get("/auth/demo")
@@ -29,7 +29,7 @@ def demo_accounts(session: Session = Db):
     if not settings.is_development():
         return {"accounts": [], "password": None}
     analyst = session.scalar(select(m.User).where(m.User.username == "analyst", m.User.active.is_(True)))
-    password = settings.env("ORION_DEV_PASSWORD", DEFAULT_DEMO_PASSWORD)
+    password = settings.env("RECONCILIATION_DEV_PASSWORD", DEFAULT_DEMO_PASSWORD)
     return {"analyst": analyst is not None, "password": password if password == DEFAULT_DEMO_PASSWORD else None}
 
 

@@ -26,22 +26,22 @@ def env(name: str, default: str = "") -> str:
 
 
 def data_dir() -> Path:
-    return Path(env("ORION_DATA_DIR", str(ROOT / "data")))
+    return Path(env("RECONCILIATION_DATA_DIR", str(ROOT / "data")))
 
 
 def runtime_dir() -> Path:
-    path = Path(env("ORION_RUNTIME_DIR", str(data_dir() / "runtime")))
+    path = Path(env("RECONCILIATION_RUNTIME_DIR", str(data_dir() / "runtime")))
     path.mkdir(parents=True, exist_ok=True)
     return path
 
 
 def database_url() -> str:
-    return env("DATABASE_URL", f"sqlite:///{(runtime_dir() / 'orion.db').as_posix()}")
+    return env("DATABASE_URL", f"sqlite:///{(runtime_dir() / 'reconciliation.db').as_posix()}")
 
 
 def secret_key() -> str:
-    return env("ORION_SECRET_KEY", _ephemeral_secret)
+    return env("RECONCILIATION_SECRET_KEY", _ephemeral_secret)
 
 
 def is_development() -> bool:
-    return env("ORION_ENV", "development") == "development"
+    return env("RECONCILIATION_ENV", "development") == "development"

@@ -68,8 +68,10 @@ def _protect_history():
     columns = ", ".join(PROTECTED_COLUMNS["transactions"])
     op.execute(f"DROP TRIGGER IF EXISTS {name}" + (" ON transactions" if postgres else ""))
     if postgres:
+        op.execute("CREATE OR REPLACE FUNCTION reconciliation_block() RETURNS trigger AS $$ BEGIN "
+                   "RAISE EXCEPTION '%', TG_ARGV[0]; END; $$ LANGUAGE plpgsql")
         op.execute(f"CREATE TRIGGER {name} BEFORE UPDATE OF {columns} ON transactions FOR EACH ROW "
-                   "EXECUTE FUNCTION orion_block('source data is immutable')")
+                   "EXECUTE FUNCTION reconciliation_block('source data is immutable')")
     else:
         op.execute(f"CREATE TRIGGER {name} BEFORE UPDATE OF {columns} ON transactions "
                    "BEGIN SELECT RAISE(ABORT, 'source data is immutable'); END")

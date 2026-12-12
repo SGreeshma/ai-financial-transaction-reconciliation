@@ -1,4 +1,4 @@
-"""Evidence-backed pattern analysis for a selected Orion Advisory workspace."""
+"""Evidence-backed pattern analysis for a selected reconciliation workspace."""
 import json
 import re
 import uuid
@@ -14,7 +14,7 @@ from ..repositories import core
 from ..models import entities as m
 from ..rules_engine.engine import normalize
 
-PROMPT_VERSION = "orion-patterns-1"
+PROMPT_VERSION = "reconciliation-patterns-1"
 SYSTEM = (
     "You identify recurring operational patterns from aggregate financial transaction data. "
     "Use only the supplied candidate patterns. Do not invent counts, causes, accounts, or transaction details. "

@@ -16,7 +16,7 @@ from .test_ai import FakeBedrock
 
 @pytest.fixture
 def bedrock_mode(monkeypatch):
-    for key, value in (("ORION_AI_MODE", "bedrock"), ("BEDROCK_MODEL_ID", "test-model"),
+    for key, value in (("RECONCILIATION_AI_MODE", "bedrock"), ("BEDROCK_MODEL_ID", "test-model"),
                        ("BEDROCK_GUARDRAIL_ID", "gr"), ("BEDROCK_GUARDRAIL_VERSION", "1")):
         monkeypatch.setenv(key, value)
     health._last.clear()
@@ -38,10 +38,10 @@ def investigate(ident, client, question=None):
 def test_demo_accounts_hide_a_chosen_password(api, monkeypatch):
     shown = api.client.get("/api/auth/demo").json()
     assert [a["username"] for a in shown["accounts"]] == ["analyst", "checker", "admin", "auditor"]
-    assert shown["password"] == "OrionDemo!2026"
-    monkeypatch.setenv("ORION_DEV_PASSWORD", "something-private")
+    assert shown["password"] == "ReconcileDemo!2026"
+    monkeypatch.setenv("RECONCILIATION_DEV_PASSWORD", "something-private")
     assert api.client.get("/api/auth/demo").json()["password"] is None
-    monkeypatch.setenv("ORION_ENV", "production")
+    monkeypatch.setenv("RECONCILIATION_ENV", "production")
     assert api.client.get("/api/auth/demo").json() == {"accounts": [], "password": None}
 
 

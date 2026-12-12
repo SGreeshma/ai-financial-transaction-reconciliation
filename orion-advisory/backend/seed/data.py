@@ -1,4 +1,4 @@
-"""SYNTHETIC demonstration data only. Nothing here is Orion Advisory data or approved policy.
+"""SYNTHETIC demonstration data only. The policies are illustrative.
 
 Expected outputs are typed by hand (not produced by the engine) so tests can verify the engine against them.
 """

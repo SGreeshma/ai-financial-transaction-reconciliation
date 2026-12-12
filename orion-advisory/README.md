@@ -1,9 +1,20 @@
-# Orion Advisory – Transaction Reconciliation Copilot
+# Transaction Reconciliation Copilot
 
-AI Reconciliation helps analysts review QID-28638 transaction exceptions, reconcile account history, and decide on proposed corrections, corporate actions, and new transactions.
+AI Reconciliation is a web application for analysts who review transaction exceptions and reconcile account history. It compares original and proposed values, records analyst decisions, and keeps accepted corrections separate from source records.
 
-**All data in this repository is synthetic. Business policies marked "DEMO" are not approved Orion policy.**
-Confirm business rules and the downstream import specification before using the application with production data.
+The repository includes synthetic QID-28638 samples and demo business rules.
+
+## Features
+
+- Import CSV and Excel transaction files with column mapping, previews, and batch exception reports.
+- Reconcile uploaded transactions and existing history by household, person, or account.
+- Review proposed corrections, corporate actions, and new transactions before accepting or rejecting them.
+- Investigate proposals with rule-based explanations or optional Amazon Bedrock assistance.
+- Inspect accepted transactions, reconciliation statistics, and AI traces.
+
+## Tech stack
+
+React, TypeScript, Vite, and Material UI on the frontend. FastAPI, SQLAlchemy, and Alembic on the backend, with SQLite as the local default.
 
 ## Requirements
 
@@ -17,7 +28,7 @@ powershell -ExecutionPolicy Bypass -File scripts\start-backend.ps1    # terminal
 powershell -ExecutionPolicy Bypass -File scripts\start-frontend.ps1   # terminal 2, http://localhost:5173/advisory/
 ```
 
-If a port is busy: `start-backend.ps1 -Port 8765` and `start-frontend.ps1 -Port 5199 -ApiPort 8765`.
+If a port is busy, pass `-Port 8765` to the backend script and `-Port 5199 -ApiPort 8765` to the frontend script. Open <http://localhost:5199/advisory/> when using those example ports.
 
 Manual setup (Windows PowerShell, from this directory):
 
@@ -37,9 +48,9 @@ The database and uploaded files live in `data/runtime/`.
 
 ## Development login
 
-Sign in as `analyst` using `ORION_DEV_PASSWORD` from `.env`
-(default `OrionDemo!2026`). The demo account is created when `ORION_ENV=development`.
-Set `ORION_SECRET_KEY` to keep sessions valid across backend restarts.
+Sign in as `analyst` using `RECONCILIATION_DEV_PASSWORD` from `.env`
+(default `ReconcileDemo!2026`). The demo account is created when `RECONCILIATION_ENV=development`.
+Set `RECONCILIATION_SECRET_KEY` to keep sessions valid across backend restarts.
 
 ## Walkthrough
 
@@ -60,10 +71,10 @@ With the backend running, open <http://127.0.0.1:8000/docs> for the interactive 
 
 ## Amazon Bedrock and Guardrails
 
-Set AI configuration in this application's `.env`. The default `ORION_AI_MODE=local` uses a rule-based checklist.
+Set AI configuration in this application's `.env`. The default `RECONCILIATION_AI_MODE=local` uses a rule-based checklist.
 
 ```
-ORION_AI_MODE=bedrock
+RECONCILIATION_AI_MODE=bedrock
 AWS_REGION=<region>
 BEDROCK_MODEL_ID=<model or inference profile ID enabled in your account>
 BEDROCK_GUARDRAIL_ID=<guardrail id>
@@ -72,16 +83,9 @@ AWS_BEARER_TOKEN_BEDROCK=<short-term Bedrock API key>
 BEDROCK_AUTO_REFRESH_TOKEN=true
 ```
 
-Never commit `.env`. Short-term keys expire with the IAM session (up to 12 hours) and work only in the region where
-they were created. The app uses the official token generator to refresh when AWS source credentials are configured;
-otherwise it uses the configured short-term token and reports authentication failures after a real request. The IAM
-identity needs `bedrock:InvokeModel` and `bedrock:ApplyGuardrail`. Without a guardrail, or if the guardrail fails or
-blocks, no model answer is used.
+Keep credentials in your local `.env`. The Bedrock integration uses the configured region, model, and guardrail. Its IAM permissions include `bedrock:InvokeModel` and `bedrock:ApplyGuardrail`.
 
 Analysts can check the backend connection under **Review Queue → AI Investigation → Test Bedrock connectivity**.
-
-If answers are often blocked, check the guardrail's denied topics. In testing, a denied topic named
-`PersonalisedTradeInstructions` blocked some reconciliation advice.
 
 ## Tests
 

@@ -15,7 +15,7 @@ TTL_SECONDS = 15 * 60
 _last: dict = {}  # configuration fingerprint -> {status, code, checked_at, at}
 
 EXPLANATIONS = {
-    "MODE_LOCAL": "AI is switched off (ORION_AI_MODE=local). No model is called.",
+    "MODE_LOCAL": "AI is switched off (RECONCILIATION_AI_MODE=local). No model is called.",
     "MODEL_NOT_CONFIGURED": "No Bedrock model ID is configured.",
     "GUARDRAIL_NOT_CONFIGURED": "No Guardrail identifier and version are configured, so no model request is made.",
     "GUARDRAIL_ERROR": "The Guardrail could not be applied. The model was not used.",

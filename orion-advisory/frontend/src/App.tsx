@@ -17,8 +17,8 @@ import { getSession, setSession } from './services/api';
 
 export default function App() {
   const [session, update] = useState(getSession());
-  if (!session) return <LoginPage onSignIn={(s) => { sessionStorage.removeItem('orion.client'); setSession(s); update(s); history.replaceState(null, '', `${import.meta.env.BASE_URL}clients`); }} />;
-  const signOut = () => { sessionStorage.removeItem('orion.client'); setSession(null); update(null); };
+  if (!session) return <LoginPage onSignIn={(s) => { sessionStorage.removeItem('reconciliation.client'); setSession(s); update(s); history.replaceState(null, '', `${import.meta.env.BASE_URL}clients`); }} />;
+  const signOut = () => { sessionStorage.removeItem('reconciliation.client'); setSession(null); update(null); };
   return (
     <WorkspaceProvider>
       <Routes>

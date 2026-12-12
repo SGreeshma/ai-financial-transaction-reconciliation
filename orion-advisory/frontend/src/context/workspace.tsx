@@ -2,7 +2,7 @@ import { createContext, ReactNode, useContext, useMemo, useState } from 'react';
 import { useApi } from '../hooks/useApi';
 import type { Row } from '../types';
 
-const KEY = 'orion.client';
+const KEY = 'reconciliation.client';
 interface Selection { clientId: number; personId: number | ''; accountId: number | '' }
 
 export interface Workspace {

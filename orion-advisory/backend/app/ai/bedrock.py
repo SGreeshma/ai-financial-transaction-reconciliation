@@ -1,7 +1,7 @@
 """Thin Amazon Bedrock + Guardrails client. Fails closed: no guardrail, no model call.
 
 The one exception is BEDROCK_ALLOW_NO_GUARDRAIL=true, which is honoured only when
-ORION_ENV=development. It is for local testing and is ignored in any other environment.
+RECONCILIATION_ENV=development. It is for local testing and is ignored in any other environment.
 """
 from ..configuration import settings
 from .tracing import Trace
@@ -14,7 +14,7 @@ class AiUnavailable(Exception):
 
 
 def config() -> dict:
-    return {"mode": settings.env("ORION_AI_MODE", "local").lower(), "region": settings.env("AWS_REGION", "us-east-1"),
+    return {"mode": settings.env("RECONCILIATION_AI_MODE", "local").lower(), "region": settings.env("AWS_REGION", "us-east-1"),
             "model_id": settings.env("BEDROCK_MODEL_ID"), "guardrail_id": settings.env("BEDROCK_GUARDRAIL_ID"),
             "guardrail_version": settings.env("BEDROCK_GUARDRAIL_VERSION"),
             "timeout": int(settings.env("BEDROCK_TIMEOUT_SECONDS", "30")),

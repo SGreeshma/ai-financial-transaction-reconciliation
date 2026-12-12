@@ -34,7 +34,7 @@ def reply(**extra):
 
 @pytest.fixture
 def bedrock_row(uploaded, monkeypatch):
-    for key, value in (("ORION_AI_MODE", "bedrock"), ("BEDROCK_MODEL_ID", "test-model"),
+    for key, value in (("RECONCILIATION_AI_MODE", "bedrock"), ("BEDROCK_MODEL_ID", "test-model"),
                        ("BEDROCK_GUARDRAIL_ID", "gr"), ("BEDROCK_GUARDRAIL_VERSION", "1")):
         monkeypatch.setenv(key, value)
     ai._cache.clear()
@@ -102,7 +102,7 @@ def test_no_guardrail_no_call(bedrock_row, monkeypatch):
 def test_no_guardrail_allowed_in_development(bedrock_row, monkeypatch):
     monkeypatch.setenv("BEDROCK_GUARDRAIL_ID", "")
     monkeypatch.setenv("BEDROCK_ALLOW_NO_GUARDRAIL", "true")
-    monkeypatch.setenv("ORION_ENV", "development")
+    monkeypatch.setenv("RECONCILIATION_ENV", "development")
     fake = FakeBedrock(reply(), guardrail_error=AssertionError("guardrail must not be called"))
     result, log = run(bedrock_row, fake)
     assert result["status"] != "GUARDRAIL_NOT_CONFIGURED" and fake.sent is not None
@@ -113,7 +113,7 @@ def test_no_guardrail_allowed_in_development(bedrock_row, monkeypatch):
 def test_no_guardrail_switch_ignored_outside_development(bedrock_row, monkeypatch):
     monkeypatch.setenv("BEDROCK_GUARDRAIL_ID", "")
     monkeypatch.setenv("BEDROCK_ALLOW_NO_GUARDRAIL", "true")
-    monkeypatch.setenv("ORION_ENV", "production")
+    monkeypatch.setenv("RECONCILIATION_ENV", "production")
     fake = FakeBedrock(reply())
     result, _ = run(bedrock_row, fake)
     assert result["status"] == "GUARDRAIL_NOT_CONFIGURED" and fake.sent is None

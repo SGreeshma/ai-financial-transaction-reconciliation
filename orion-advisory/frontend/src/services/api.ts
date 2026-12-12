@@ -1,6 +1,6 @@
 import type { Session } from '../types';
 
-const KEY = 'orion.session';
+const KEY = 'reconciliation.session';
 
 export const getSession = (): Session | null => JSON.parse(sessionStorage.getItem(KEY) ?? 'null');
 export const setSession = (s: Session | null) =>

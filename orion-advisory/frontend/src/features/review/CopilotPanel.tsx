@@ -40,7 +40,7 @@ export function CopilotPanel({ changeId, transactionId, scenario, ask, onChanged
       setQuestion('');
       history.reload();
       health.reload();
-      window.dispatchEvent(new Event('orion:ai'));
+      window.dispatchEvent(new Event('reconciliation:ai'));
       onChanged();
     } catch (e) {
       setError((e as Error).message);

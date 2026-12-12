@@ -19,7 +19,7 @@ export function AppLayout({ session, onSignOut }: { session: Session; onSignOut:
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const ws = useWorkspace();
-  const hasClient = !!sessionStorage.getItem('orion.client');
+  const hasClient = !!sessionStorage.getItem('reconciliation.client');
   if (!hasClient) return <Navigate to="/clients" replace />;
 
   const menu = (

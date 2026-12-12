@@ -9,7 +9,7 @@ from app.main import app
 from app.models import db
 from seed import data, seed
 
-PASSWORD = "OrionDemo!2026"
+PASSWORD = "ReconcileDemo!2026"
 
 
 @pytest.fixture(scope="session")
@@ -17,8 +17,8 @@ def template(tmp_path_factory):
     """Migrate and seed once; each test gets a private copy."""
     root = tmp_path_factory.mktemp("template")
     with pytest.MonkeyPatch.context() as patch:
-        patch.setenv("ORION_DEV_PASSWORD", PASSWORD)
-        patch.setenv("ORION_ENV", "development")
+        patch.setenv("RECONCILIATION_DEV_PASSWORD", PASSWORD)
+        patch.setenv("RECONCILIATION_ENV", "development")
         seed.initialise(f"sqlite:///{(root / 'seed.db').as_posix()}", root / "data")
         db.get_engine().dispose()
     return root
@@ -29,9 +29,9 @@ def env(template, tmp_path, monkeypatch):
     shutil.copy(template / "seed.db", tmp_path / "test.db")
     url = f"sqlite:///{(tmp_path / 'test.db').as_posix()}"
     monkeypatch.setenv("DATABASE_URL", url)
-    monkeypatch.setenv("ORION_DATA_DIR", str(template / "data"))
-    monkeypatch.setenv("ORION_RUNTIME_DIR", str(tmp_path / "runtime"))
-    monkeypatch.setenv("ORION_AI_MODE", "local")
+    monkeypatch.setenv("RECONCILIATION_DATA_DIR", str(template / "data"))
+    monkeypatch.setenv("RECONCILIATION_RUNTIME_DIR", str(tmp_path / "runtime"))
+    monkeypatch.setenv("RECONCILIATION_AI_MODE", "local")
     db.configure(url)
     yield template / "data"
     db.get_engine().dispose()

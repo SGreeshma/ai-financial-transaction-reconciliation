@@ -21,12 +21,12 @@ def _triggers():
 def upgrade():
     postgres = op.get_bind().dialect.name == "postgresql"
     if postgres:
-        op.execute("CREATE OR REPLACE FUNCTION orion_block() RETURNS trigger AS $$ BEGIN "
+        op.execute("CREATE OR REPLACE FUNCTION reconciliation_block() RETURNS trigger AS $$ BEGIN "
                    "RAISE EXCEPTION '%', TG_ARGV[0]; END; $$ LANGUAGE plpgsql")
     for name, table, event, message in _triggers():
         if postgres:
             op.execute(f"CREATE TRIGGER {name} BEFORE {event} ON {table} FOR EACH ROW "
-                       f"EXECUTE FUNCTION orion_block('{message}')")
+                       f"EXECUTE FUNCTION reconciliation_block('{message}')")
         else:
             op.execute(f"CREATE TRIGGER {name} BEFORE {event} ON {table} "
                        f"BEGIN SELECT RAISE(ABORT, '{message}'); END")
