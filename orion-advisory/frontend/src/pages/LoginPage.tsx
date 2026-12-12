@@ -29,7 +29,7 @@ export default function LoginPage({ onSignIn }: { onSignIn: (s: Session) => void
     <Box sx={{ minHeight: '100vh', display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1.1fr 1fr' } }}>
       <Box sx={{ background: `linear-gradient(160deg, ${NAVY}, #123a6b)`, color: '#fff', p: { xs: 4, md: 8 }, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
         <Stack direction="row" alignItems="center" sx={{ mb: 4 }}>
-          <Brand inverse />
+          <Brand />
         </Stack>
         <Typography variant="h4" fontWeight={700} gutterBottom>AI Reconciliation</Typography>
         <Typography sx={{ opacity: 0.85, maxWidth: 480, mb: 3 }}>

@@ -1,10 +1,9 @@
 # Orion Advisory – Transaction Reconciliation Copilot
 
-Reconciliation of QID-28638 transaction amount exceptions, price consolidation, corporate actions, offsets,
-maker-checker approval and custom import preparation.
+AI Reconciliation helps analysts review QID-28638 transaction exceptions, reconcile account history, and decide on proposed corrections, corporate actions, and new transactions.
 
 **All data in this repository is synthetic. Business policies marked "DEMO" are not approved Orion policy.**
-Read [Known gaps](docs/delivery_report.md#known-gaps) before relying on it.
+Confirm business rules and the downstream import specification before using the application with production data.
 
 ## Requirements
 
@@ -20,58 +19,48 @@ powershell -ExecutionPolicy Bypass -File scripts\start-frontend.ps1   # terminal
 
 If a port is busy: `start-backend.ps1 -Port 8765` and `start-frontend.ps1 -Port 5199 -ApiPort 8765`.
 
-Manual equivalent (any OS):
+Manual setup (Windows PowerShell, from this directory):
 
-```bash
-python -m venv .venv && .venv/Scripts/python -m pip install -r requirements.txt   # .venv/bin on macOS/Linux
-cp .env.example .env
+```powershell
+python -m venv .venv
+& .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 cd backend
-../.venv/Scripts/python -m seed.seed          # migrate, write data files, seed an empty database
-../.venv/Scripts/python -m uvicorn app.main:app --port 8000
-cd ../frontend && npm install && npm run dev
+& ..\.venv\Scripts\python.exe -m seed.seed
+& ..\.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000
 ```
+
+In a second terminal, open `frontend/`, run `npm install` and `npm run dev`, then visit <http://localhost:5173/advisory/>.
 
 `python -m seed.seed --reset` deletes the local SQLite database and reseeds it (development only).
 The database and uploaded files live in `data/runtime/`.
 
 ## Development login
 
-Users `analyst`. Password: `ORION_DEV_PASSWORD` from `.env`
-(default `OrionDemo!2026`). They are created only when `ORION_ENV=development`.
+Sign in as `analyst` using `ORION_DEV_PASSWORD` from `.env`
+(default `OrionDemo!2026`). The demo account is created when `ORION_ENV=development`.
 Set `ORION_SECRET_KEY` to keep sessions valid across backend restarts.
 
 ## Walkthrough
 
-1. Sign in (the login page lists the development accounts) and choose a client household.
-2. **Uploads** (analyst): download a sample or template, upload it, check the column mapping, run pre-checks.
-3. **Overview**: choose scope and data, check the pre-run list, **Run Reconciliation**. Re-running creates no duplicates.
-4. **Review Queue**: open a card to compare original and proposed values and evidence. **Ask AI** opens the copilot.
-   Accept, reject, request information, edit, or comment. Source records never change.
-5. Sign in as **checker**: **Approval Queue** → decide individually, or create a bulk batch of eligible proposals.
-6. **Custom Import**: analyst generates; checker approves; XLSX and CSV are then downloadable; analyst records the
-   downstream result. **Files & Exports** collects every download.
-7. **Corporate Actions**, **New Transaction Proposals**, **Offset Management** and **Processing Checklist** cover the
-   other reconciliation work; **Audit Trail** and **AI Observability** show what happened.
+1. Sign in and select a client household. Use the person and account filters to narrow the workspace.
+2. Open **Upload** to download a sample scrub, upload it, and check its column mapping and preview. Batch exceptions and checklists are available on the same screen.
+3. Open **Dashboard** and select **Run Reconciliation** to process pending uploads and existing account history for the selected scope.
+4. Open **Review Queue** to compare original and proposed values, inspect evidence, and record a decision. **Ask AI** helps investigate a proposal. Use the **Corporate Actions**, **New Transaction Proposals**, and **AI Investigation** tabs for their respective workflows.
+5. Open **Accepted Transactions** to view accepted corrections and new transactions. Use **Transactions**, **Rules**, **Security**, **AI Traces**, and **Stats** to inspect source history, rules, security reference data, AI activity, and reconciliation totals.
 
 The CSV and XLSX samples hold the same rows. Uploading the second after the first flags its rows as duplicates;
 that is intended.
 
-## Reconciling existing account history
+For a history-only example, select `DEMO-ACC-0001` or `DEMO-ACC-0002` and look for transactions whose IDs start with `HIST-E`. Accepted corrections are stored separately from the source records.
 
-**Run Reconciliation** on the Overview reconciles its pending uploads and stored history
-together (analyst; or press *Run reconciliation*). Uploading a scrub does the same for the selected scope.
-Running it again creates nothing new. History corrections go through the same approvals and are exported from
-**Custom Import → Account history corrections**. Try account `DEMO-ACC-0001` or `0002`; the `HIST-E..`
-records show the cases.
+## API reference
 
-**Upgrading a database created before this change:** the start script migrates it in place and keeps your
-data. It will not contain the new demonstration history records; use `python -m seed.seed --reset` if you want
-them (this deletes the local database).
+With the backend running, open <http://127.0.0.1:8000/docs> for the interactive API reference or <http://127.0.0.1:8000/openapi.json> for the OpenAPI schema.
 
 ## Amazon Bedrock and Guardrails
 
-The app reads **`orion-advisory/.env` only** (not the repository root `.env`). With `ORION_AI_MODE=local` (default)
-no model is called: the copilot shows a rule-based checklist labelled as such, with no confidence.
+Set AI configuration in this application's `.env`. The default `ORION_AI_MODE=local` uses a rule-based checklist.
 
 ```
 ORION_AI_MODE=bedrock
@@ -89,18 +78,18 @@ otherwise it uses the configured short-term token and reports authentication fai
 identity needs `bedrock:InvokeModel` and `bedrock:ApplyGuardrail`. Without a guardrail, or if the guardrail fails or
 blocks, no model answer is used.
 
-The header shows the backend-verified state: Connected, Unavailable, Guardrails unavailable or Request failed. It is
-"Connected" only after a real request succeeded (rechecked every 15 minutes). An authenticated Analyst can test it under
-**AI Observability → Test Bedrock connectivity**.
+Analysts can check the backend connection under **Review Queue → AI Investigation → Test Bedrock connectivity**.
 
 If answers are often blocked, check the guardrail's denied topics. In testing, a denied topic named
 `PersonalisedTradeInstructions` blocked some reconciliation advice.
 
 ## Tests
 
-```bash
-cd backend && ../.venv/Scripts/python -m pytest -q
-cd ../frontend && npm run build          # type check and production build
+```powershell
+cd backend
+& ..\.venv\Scripts\python.exe -m pytest -q
+cd ../frontend
+npm run build
 ```
 
 If pytest reports `PermissionError` under `%TEMP%\pytest-of-<user>`, add `--basetemp=.pytest_tmp`.
@@ -115,4 +104,3 @@ If pytest reports `PermissionError` under `%TEMP%\pytest-of-<user>`, add `--base
 | `backend/{migrations,seed,tests}` | Schema, synthetic data, tests |
 | `frontend/src/features` | One folder per screen |
 | `data/` | Master, sample, expected-output and template files ([guide](data/README.md)) |
-| `docs/` | [Architecture](docs/architecture/overview.md) · [Business rules](docs/business_rules/rules.md) · [Methodology](docs/financial_methodology/methodology.md) · [Data dictionary](docs/data_dictionary/files.md) · [API](docs/api_documentation/api.md) · [User guide](docs/user_guide/guide.md) · [Delivery report](docs/delivery_report.md) |

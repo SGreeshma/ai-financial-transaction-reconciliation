@@ -1,7 +1,0 @@
-transaction_id,status,proposed_type,proposed_unit_price,proposed_amount
-HIST-E01,NEEDS_REVIEW,Sell - merge out exchange,8.00,80.00
-HIST-E02,NEEDS_REVIEW,Buy,12.00,120.00
-HIST-E03,EXCEPTION,Buy,,
-HIST-E04,PROTECTED,,,
-HIST-E05,NO_ACTION,,,
-HIST-E06,NEEDS_REVIEW,Sell - merge out exchange,9.00,45.00
